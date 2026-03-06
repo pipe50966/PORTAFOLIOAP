@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#FF4500",
+                        "background-light": "#f7f5f8",
+                        "background-dark": "#191022",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }</script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .glass-effect {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+    </style>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 font-display">
+    <!-- Navigation -->
+    <nav
+        class="sticky top-0 z-50 bg-white/80 dark:bg-background-dark/80 glass-effect border-b border-primary/10 px-6 md:px-20 py-4 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <a href="#"
+                    class="text-2xl font-black uppercase tracking-tighter hover:text-primary transition-colors">ANDRÉS
+                    PACÍFICO</a>
+            </div>
+            <div id="mobile-menu"
+                class="hidden absolute top-full left-0 w-full bg-white/95 dark:bg-background-dark/95 backdrop-blur-xl border-b border-primary/10 flex-col items-center py-6 gap-6 md:static md:flex md:flex-row md:w-auto md:bg-transparent md:dark:bg-transparent md:backdrop-blur-none md:border-none md:py-0 md:gap-10">
+                <a class="text-sm font-medium hover:text-primary transition-colors bg-transparent border-none py-2"
+                    href="#work">Trabajos</a>
+                <a class="text-sm font-medium hover:text-primary transition-colors bg-transparent border-none py-2"
+                    href="#about">Sobre mí</a>
+                <a class="text-sm font-medium hover:text-primary transition-colors bg-transparent border-none py-2"
+                    href="#contact">Contacto</a>
+                <a class="bg-primary text-white px-6 py-2.5 rounded-full text-sm font-bold hover:opacity-90 transition-opacity whitespace-nowrap"
+                    href="https://wa.me/573004336543?text=Hola,%20me%20gustar%C3%ADa%20iniciar%20un%20proyecto"
+                    target="_blank">Iniciar Proyecto</a>
+                <button id="theme-toggle"
+                    class="p-2 ml-4 rounded-full bg-primary/10 text-primary hover:bg-primary/20 transition-colors flex items-center justify-center">
+                    <span class="material-symbols-outlined text-xl" id="theme-icon">dark_mode</span>
+                </button>
+            </div>
+            <button id="menu-btn" class="md:hidden flex items-center p-2 bg-transparent border-none">
+                <span class="material-symbols-outlined text-3xl">menu</span>
+            </button>
+        </div>
+    </nav>
+    <!-- Hero Section -->
+    <main class="relative overflow-hidden">
+        <!-- Background Gradient Decor -->
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full -z-10 opacity-30">
+            <div class="absolute top-[-10%] left-[-10%] w-[40%] h-[60%] rounded-full bg-primary/20 blur-[120px]"></div>
+        </div>
+        <section class="max-w-7xl mx-auto px-6 md:px-20 pt-10 pb-16 fade-in">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+                <div class="flex flex-col gap-6 lg:gap-8">
+                    <h1 class="text-5xl lg:text-7xl xl:text-8xl font-black leading-[1.0] tracking-tighter">Creando <span
+                            class="text-primary">identidades</span> digitales que impactan.</h1>
+                    <p class="text-lg text-slate-600 dark:text-slate-400 max-w-[400px] leading-relaxed slide-up">
+                        Soy un
+                        diseñador multidisciplinar enfocado en experiencias digitales de alto nivel e interfaces
+                        minimalistas funcionales.</p>
+                </div>
+                <div class="relative">
+                    <div
+                        class="aspect-square rounded-3xl overflow-hidden bg-slate-200 dark:bg-slate-800 relative max-w-md mx-auto">
+                        <img alt="Modern brand management workspace" class="w-full h-full object-cover"
+                            data-alt="A clean minimalist designer workspace with pantone swatches"
+                            src="https://images.unsplash.com/photo-1600132806370-bf17e65e942f?q=80&w=2194&auto=format&fit=crop" />
+                        <div class="absolute inset-0 bg-gradient-to-tr from-primary/20 to-transparent"></div>
+                    </div>
+                    <!-- Floating stats card -->
+                    <div
+                        class="absolute -bottom-6 -left-6 md:-left-4 glass-effect bg-white/90 dark:bg-slate-800/90 p-4 md:p-6 rounded-2xl shadow-xl border border-white/20 dark:border-white/5 hidden md:block w-[80%] z-10 transition-all duration-500 hover:-translate-y-2">
+                        <div class="flex gap-4 items-center">
+                            <div
+                                class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 w-fit shrink-0">
+                                <span class="material-symbols-outlined text-3xl">verified</span>
+                            </div>
+                            <div>
+                                <p class="text-sm md:text-base font-black leading-tight">Producción gráfica o gestión de
+                                    marca, con enfoque en resultados y optimización de recursos.</p>
+                                <p class="text-[10px] md:text-xs uppercase tracking-widest font-bold opacity-60 mt-1">
+                                    Clientes Globales</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <!-- Project Gallery -->
+    <section class="bg-white dark:bg-slate-900/50 py-32 px-6 md:px-20" id="work">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+                <div class="max-w-xl">
+                    <h2 class="text-primary font-bold uppercase tracking-[0.2em] text-sm mb-4">Trabajos Seleccionados
+                    </h2>
+                    <h3 class="text-4xl md:text-5xl font-black tracking-tight">Una colección curada de soluciones
+                        digitales.</h3>
+                </div>
+                <div class="flex flex-wrap gap-3" id="gallery-filters">
+                    <button
+                        class="filter-btn px-4 py-2 bg-primary text-white rounded-lg text-sm font-bold transition-all opacity-100"
+                        data-filter="all">Todas</button>
+                    <button
+                        class="filter-btn px-4 py-2 bg-slate-100 dark:bg-slate-800 rounded-lg text-sm font-bold opacity-60 transition-all hover:opacity-100"
+                        data-filter="foto">Foto</button>
+                    <button
+                        class="filter-btn px-4 py-2 bg-slate-100 dark:bg-slate-800 rounded-lg text-sm font-bold opacity-60 transition-all hover:opacity-100"
+                        data-filter="video">Video</button>
+                    <button
+                        class="filter-btn px-4 py-2 bg-slate-100 dark:bg-slate-800 rounded-lg text-sm font-bold opacity-60 transition-all hover:opacity-100"
+                        data-filter="diseno">Diseño</button>
+                    <button
+                        class="filter-btn px-4 py-2 bg-slate-100 dark:bg-slate-800 rounded-lg text-sm font-bold opacity-60 transition-all hover:opacity-100"
+                        data-filter="ia">IA</button>
+                    <button
+                        class="filter-btn px-4 py-2 bg-slate-100 dark:bg-slate-800 rounded-lg text-sm font-bold opacity-60 transition-all hover:opacity-100"
+                        data-filter="web">Web</button>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
+                <!-- Project 1 (Web) -->
+                <div class="group cursor-pointer project-item" data-category="web">
+                    <div class="aspect-[4/3] rounded-3xl overflow-hidden mb-6 bg-slate-100 relative gallery-cover">
+                        <img alt="Inneddi Web Design"
+                            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                            src="img/web_2.png" />
+                        <div
+                            class="absolute inset-0 bg-primary/0 group-hover:bg-primary/20 transition-all duration-500 pointer-events-none">
+                        </div>
+                        <div
+                            class="absolute bottom-6 left-6 opacity-0 group-hover:opacity-100 translate-y-4 group-hover:translate-y-0 transition-all pointer-events-none">
+                            <span class="bg-white text-black px-4 py-2 rounded-full text-xs font-bold">Ver Galería
+                                (4)</span>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-start pointer-events-none">
+                        <div>
+                            <h4 class="text-2xl font-bold mb-1 group-hover:text-primary transition-colors">Inneddi</h4>
+                            <p class="text-slate-500 dark:text-slate-400">Desarrollo Web & UI/UX</p>
+                        </div>
+                        <p class="text-sm font-bold opacity-40 max-w-[150px] text-right hidden lg:block">Rediseño de
+                            Plataforma Educativa</p>
+                    </div>
+                    <!-- Hidden multi-image gallery data -->
+                    <div class="hidden gallery-data">
+                        <div class="hidden-gallery-item" data-category="web" data-src="img/web_1.png"
+                            data-title="Inneddi - Diseño Anterior" data-caption="Página anterior de Inneddi.co."></div>
+                        <div class="hidden-gallery-item" data-category="web" data-src="img/web_2.png"
+                            data-title="Inneddi - Nuevo Diseño (Hero)"
+                            data-caption="Nueva página en desarrollo y pruebas (Inneddi.co)."></div>
+                        <div class="hidden-gallery-item" data-category="web" data-src="img/web_3.png"
+                            data-title="Inneddi - Nuevo Diseño (Cursos)"
+                            data-caption="Nueva página en desarrollo y pruebas (Inneddi.co)."></div>
+                        <div class="hidden-gallery-item" data-category="web" data-src="img/web_4.png"
+                            data-title="Inneddi - Nuevo Diseño (Metodología)"
+                            data-caption="Nueva página en desarrollo y pruebas (Inneddi.co)."></div>
+                    </div>
+                </div>
+                <!-- Project 2 (Foto) -->
+                <div class="group cursor-pointer project-item" data-category="foto">
+                    <div class="aspect-[4/3] rounded-3xl overflow-hidden mb-6 bg-slate-100 relative gallery-cover">
+                        <img alt="Fotografía de Naturaleza"
+                            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                            src="img/foto_1.png" />
+                        <div
+                            class="absolute inset-0 bg-primary/0 group-hover:bg-primary/20 transition-all duration-500 pointer-events-none">
+                        </div>
+                        <div
+                            class="absolute bottom-6 left-6 opacity-0 group-hover:opacity-100 translate-y-4 group-hover:translate-y-0 transition-all pointer-events-none">
+                            <span class="bg-white text-black px-4 py-2 rounded-full text-xs font-bold">Ver Galería
+                                (8)</span>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-start pointer-events-none">
+                        <div>
+                            <h4 class="text-2xl font-bold mb-1 group-hover:text-primary transition-colors">Fotografía de
+                                Naturaleza y Producto</h4>
+                            <p class="text-slate-500 dark:text-slate-400">Arte finalización & Lifestyle</p>
+                        </div>
+                        <p class="text-sm font-bold opacity-40 max-w-[150px] text-right hidden lg:block">Para
+                            @Catalinaintheworld y Nomad World</p>
+                    </div>
+                    <!-- Hidden multi-image gallery data -->
+                    <div class="hidden gallery-data">
+                        <div class="hidden-gallery-item" data-category="foto" data-src="img/foto_1.png"
+                            data-title="Gorila Joven - Naturaleza"
+                            data-caption="Arte finalización de imágenes para la Fotógrafa @Catalinaintheworld."></div>
+                        <div class="hidden-gallery-item" data-category="foto" data-src="img/foto_2.jpg"
+                            data-title="Gorila Perfil - Naturaleza"
+                            data-caption="Arte finalización de imágenes para la Fotógrafa @Catalinaintheworld."></div>
+                        <div class="hidden-gallery-item" data-category="foto" data-src="img/foto_3.jpg"
+                            data-title="Gorila Adulto - Naturaleza"
+                            data-caption="Arte finalización de imágenes para la Fotógrafa @Catalinaintheworld."></div>
+                        <div class="hidden-gallery-item" data-category="foto" data-src="img/foto_4.jpg"
+                            data-title="Gorila Detalle - Naturaleza"
+                            data-caption="Arte finalización de imágenes para la Fotógrafa @Catalinaintheworld."></div>
+                        <div class="hidden-gallery-item" data-category="foto" data-src="img/foto_5.jpg"
+                            data-title="Lifestyle Nomad World"
+                            data-caption="Fotografía de producto para la marca Nomad World en la Guajira Colombiana.">
+                        </div>
+                        <div class="hidden-gallery-item" data-category="foto" data-src="img/foto_6.jpg"
+                            data-title="Urbano Nomad World"
+                            data-caption="Fotografía de producto para la marca Nomad World en la Guajira Colombiana.">
+                        </div>
+                        <div class="hidden-gallery-item" data-category="foto" data-src="img/foto_7.jpg"
+                            data-title="Dunas Nomad World"
+                            data-caption="Fotografía de producto para la marca Nomad World en la Guajira Colombiana.">
+                        </div>
+                        <div class="hidden-gallery-item" data-category="foto" data-src="img/foto_8.jpg"
+                            data-title="Detalle Nomad World"
+                            data-caption="Fotografía de producto para la marca Nomad World en la Guajira Colombiana.">
+                        </div>
+                    </div>
+                </div>
+                <!-- Project 3 (IA) -->
+                <div class="group cursor-pointer project-item" data-category="ia">
+                    <div class="aspect-[4/3] rounded-3xl overflow-hidden mb-6 bg-slate-100 relative gallery-cover">
+                        <img alt="Generación de IA"
+                            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                            src="img/ia_1.jpg" />
+                        <div
+                            class="absolute inset-0 bg-primary/0 group-hover:bg-primary/20 transition-all duration-500 pointer-events-none">
+                        </div>
+                        <div
+                            class="absolute bottom-6 left-6 opacity-0 group-hover:opacity-100 translate-y-4 group-hover:translate-y-0 transition-all pointer-events-none">
+                            <span class="bg-white text-black px-4 py-2 rounded-full text-xs font-bold">Ver Galería
+                                (5)</span>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-start pointer-events-none">
+                        <div>
+                            <h4 class="text-2xl font-bold mb-1 group-hover:text-primary transition-colors">Generación
+                                con IA</h4>
+                            <p class="text-slate-500 dark:text-slate-400">Implementación IA</p>
+                        </div>
+                        <p class="text-sm font-bold opacity-40 max-w-[150px] text-right hidden lg:block">Asistente
+                            virtual y generación de imágenes</p>
+                    </div>
+                    <!-- Hidden multi-image gallery data -->
+                    <div class="hidden gallery-data">
+                        <div class="hidden-gallery-item" data-category="ia" data-src="img/ia_1.jpg"
+                            data-title="Hamburguesa en Llamas"
+                            data-caption="Publicidad para restaurante generada con IA."></div>
+                        <div class="hidden-gallery-item" data-category="ia" data-src="img/ia_2.png"
+                            data-title="Hombre Lobo" data-caption="Generación para video de Halloween con IA."></div>
+                        <div class="hidden-gallery-item" data-category="ia" data-src="img/ia_3.jpg"
+                            data-title="Cultura Mexicana"
+                            data-caption="Generación para evento cultural de temática mexicana con IA."></div>
+                        <div class="hidden-gallery-item" data-category="ia" data-src="img/ia_4.png"
+                            data-title="Mini Chef" data-caption="Generación tipo Foto estudio con IA."></div>
+                        <div class="hidden-gallery-item" data-category="ia" data-src="img/ia_5.jpg"
+                            data-title="Modelo de Lencería" data-caption="Generación para marca de Lencería con IA.">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 4 (Video) -->
+                <div class="group cursor-pointer project-item" data-category="video">
+                    <div class="aspect-[4/3] rounded-3xl overflow-hidden mb-6 bg-slate-100 relative gallery-cover">
+                        <img alt="Mi Bandida Music Video"
+                            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                            src="img/video_1.png" />
+                        <div
+                            class="absolute inset-0 bg-primary/0 group-hover:bg-primary/20 transition-all duration-500 pointer-events-none">
+                        </div>
+                        <div
+                            class="absolute bottom-6 left-6 opacity-0 group-hover:opacity-100 translate-y-4 group-hover:translate-y-0 transition-all pointer-events-none">
+                            <span class="bg-white text-black px-4 py-2 rounded-full text-xs font-bold">Ver Galería
+                                (6)</span>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-start pointer-events-none">
+                        <div>
+                            <h4 class="text-2xl font-bold mb-1 group-hover:text-primary transition-colors">Producción
+                                Audiovisual</h4>
+                            <p class="text-slate-500 dark:text-slate-400">Edición de Video y Reels</p>
+                        </div>
+                        <p class="text-sm font-bold opacity-40 max-w-[150px] text-right hidden lg:block">6 Proyectos
+                            Seleccionados</p>
+                    </div>
+                    <!-- Hidden multi-image gallery data -->
+                    <div class="hidden gallery-data">
+                        <div class="hidden-gallery-item" data-category="video" data-src="img/video_1.png"
+                            data-title="Mi Bandida - AliKorleone y El Master"
+                            data-caption="Plano musical exterior - Videoclip Mi Bandida (YouTube)."></div>
+                        <div class="hidden-gallery-item" data-category="video" data-src="img/video_2.png"
+                            data-title="Mi Bandida - Modelo"
+                            data-caption="Plano detalle modelo - Videoclip Mi Bandida (YouTube)."></div>
+                        <div class="hidden-gallery-item" data-category="video" data-src="img/video_3.png"
+                            data-title="Mi Bandida - Artistas"
+                            data-caption="Secuencia en club de neón - Videoclip Mi Bandida (YouTube)."></div>
+                        <div class="hidden-gallery-item" data-category="video" data-src="img/video_4.png"
+                            data-title="Mi Bandida - Logo"
+                            data-caption="Créditos de Producción The Master - Videoclip Mi Bandida (YouTube)."></div>
+                        <div class="hidden-gallery-item" data-category="video" data-src="img/video_5.png"
+                            data-title="Reel Gastronómico (Cóctel)"
+                            data-caption="Toma de cóctel - Reel para Full Sazón (Instagram)."></div>
+                        <div class="hidden-gallery-item" data-category="video" data-src="img/video_6.png"
+                            data-title="Reel Gastronómico (Wok)"
+                            data-caption="Toma en cocina (Wok) - Reel para Full Sazón (Instagram)."></div>
+                    </div>
+                </div>
+
+                <!-- Project 5: Portafolio de Diseño (Grouped) -->
+                <div class="group cursor-pointer project-item" data-category="diseno">
+                    <div class="aspect-[4/3] rounded-3xl overflow-hidden mb-6 bg-slate-100 relative gallery-cover">
+                        <img alt="Farkas Logo Concept"
+                            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                            src="img/farkas_logo.png" />
+                        <div
+                            class="absolute inset-0 bg-primary/0 group-hover:bg-primary/20 transition-all duration-500 pointer-events-none">
+                        </div>
+                        <div
+                            class="absolute bottom-6 left-6 opacity-0 group-hover:opacity-100 translate-y-4 group-hover:translate-y-0 transition-all pointer-events-none">
+                            <span class="bg-white text-black px-4 py-2 rounded-full text-xs font-bold">Ver Galería
+                                (9)</span>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-start pointer-events-none">
+                        <div>
+                            <h4 class="text-2xl font-bold mb-1 group-hover:text-primary transition-colors">Portafolio
+                                Especializado</h4>
+                            <p class="text-slate-500 dark:text-slate-400">Diseño Visual y Publicitario</p>
+                        </div>
+                        <p class="text-sm font-bold opacity-40 max-w-[150px] text-right hidden lg:block">9 Proyectos
+                            Seleccionados</p>
+                    </div>
+                    <!-- Hidden multi-image gallery data -->
+                    <div class="hidden gallery-data">
+                        <div class="hidden-gallery-item" data-category="diseno" data-src="img/farkas_logo.png"
+                            data-title="Farkas Branding"
+                            data-caption="Farkas Diseño - Diseño de isotipo y logotipo base para marca."></div>
+                        <div class="hidden-gallery-item" data-category="diseno" data-src="img/farkas_quote.png"
+                            data-title="Farkas Editorial"
+                            data-caption="Plantilla de cotización corporativa - Farkas Diseño.">
+                        </div>
+                        <div class="hidden-gallery-item" data-category="diseno" data-src="img/cero87_promo.png"
+                            data-title="Cero 87 Garage"
+                            data-caption="Diseño de etiqueta / promoción para Shampoo Neutro Cero 87 Garage Detailing.">
+                        </div>
+                        <div class="hidden-gallery-item" data-category="diseno" data-src="img/diseno_4.png"
+                            data-title="Graphyco - Papel Membrete"
+                            data-caption="Creación de papel membrete para uso corporativo de Graphyco.">
+                        </div>
+                        <div class="hidden-gallery-item" data-category="diseno" data-src="img/diseno_5.png"
+                            data-title="Graphyco - Brochure (Portada)"
+                            data-caption="Desarrollo de brochure para empresa de impresión Graphyco.">
+                        </div>
+                        <div class="hidden-gallery-item" data-category="diseno" data-src="img/diseno_6.png"
+                            data-title="Graphyco - Brochure (Página de Clientes)"
+                            data-caption="Desarrollo de brochure corporativo para Graphyco.">
+                        </div>
+                        <div class="hidden-gallery-item" data-category="diseno" data-src="img/diseno_7.png"
+                            data-title="Nomad World - Psicología del Consumidor"
+                            data-caption="Presentación de generación de marca para Nomad World.">
+                        </div>
+                        <div class="hidden-gallery-item" data-category="diseno" data-src="img/diseno_8.png"
+                            data-title="Nomad World - Estrategia Naming"
+                            data-caption="Presentación de generación de marca para Nomad World.">
+                        </div>
+                        <div class="hidden-gallery-item" data-category="diseno" data-src="img/diseno_9.jpg"
+                            data-title="Nomad World - Cultura y Nicho"
+                            data-caption="Presentación de generación de marca para Nomad World.">
+                        </div>
+                    </div>
+                </div>
+            </div>
+    </section>
+    <!-- About Section -->
+    <section class="py-32 px-6 md:px-20" id="about">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+            <div class="lg:col-span-5">
+                <div class="rounded-3xl bg-primary/5 p-4 border border-primary/10">
+                    <img alt="Designer portrait"
+                        class="rounded-2xl grayscale hover:grayscale-0 transition-all duration-500 w-full object-cover"
+                        src="img/about_profile.jpg" />
+                </div>
+            </div>
+            <div class="lg:col-span-7 flex flex-col gap-10">
+                <div>
+                    <h2 class="text-primary font-bold uppercase tracking-[0.2em] text-sm mb-4">Sobre Mí</h2>
+                    <h3 class="text-4xl md:text-6xl font-black tracking-tight mb-8">Resolviendo problemas complejos con
+                        diseño simple.</h3>
+                    <p class="text-xl text-slate-600 dark:text-slate-400 leading-relaxed">Creo que el gran diseño es
+                        invisible. Se trata del puente sin fisuras entre un humano y un producto digital. Con más de 8
+                        años de experiencia, ayudo a las empresas a convertir sus visiones en realidades digitales
+                        táctiles.</p>
+                </div>
+                <div class="grid grid-cols-2 gap-8 border-t border-slate-200 dark:border-slate-800 pt-10">
+                    <div>
+                        <h4 class="font-bold text-lg mb-2">Filosofía</h4>
+                        <p class="text-sm text-slate-500 dark:text-slate-400">La función sobre la forma, pero con un
+                            compromiso inquebrantable con la estética. Estrategia primero, investigación profunda,
+                            diseño rápido e iteración constante.</p>
+                    </div>
+                </div>
+                <div class="flex gap-12">
+                    <div class="flex flex-col">
+                        <span class="text-3xl font-black text-primary">8+</span>
+                        <span class="text-xs font-bold uppercase tracking-widest opacity-60">Años Exp</span>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="text-3xl font-black text-primary">120+</span>
+                        <span class="text-xs font-bold uppercase tracking-widest opacity-60">Proyectos</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Contact Section -->
+    <section class="bg-background-dark text-white py-32 px-6 md:px-20 overflow-hidden relative" id="contact">
+        <div class="absolute bottom-0 right-0 w-96 h-96 bg-primary/20 blur-[150px] -z-0"></div>
+        <div class="max-w-7xl mx-auto relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-20">
+                <div>
+                    <h2 class="text-primary font-bold uppercase tracking-[0.2em] text-sm mb-4">Ponte en Contacto</h2>
+                    <h3 class="text-5xl md:text-7xl font-black tracking-tighter mb-10 leading-none">Creemos algo <span
+                            class="text-primary italic">icónico</span>.</h3>
+                    <div class="flex flex-col gap-6">
+                        <a class="text-2xl md:text-4xl font-light hover:text-primary transition-colors flex items-center gap-4 break-all"
+                            href="mailto:afpt13@gmail.com">
+                            afpt13@gmail.com
+                            <span class="material-symbols-outlined text-primary shrink-0">arrow_forward</span>
+                        </a>
+                        <div class="flex gap-8 mt-10">
+                            <a class="opacity-50 hover:opacity-100 transition-opacity"
+                                href="https://www.instagram.com/apacific13/" target="_blank">Instagram</a>
+                            <a class="opacity-50 hover:opacity-100 transition-opacity"
+                                href="https://www.linkedin.com/in/andres-felipe-pacifico-tascon"
+                                target="_blank">LinkedIn</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white/5 p-8 md:p-12 rounded-3xl border border-white/10 glass-effect">
+                    <form id="contact-form" class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="space-y-2">
+                                <label class="text-xs font-bold uppercase tracking-widest opacity-60">Nombre</label>
+                                <input id="contact-name" required
+                                    class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-primary transition-colors"
+                                    placeholder="John Doe" type="text" />
+                            </div>
+                            <div class="space-y-2">
+                                <label class="text-xs font-bold uppercase tracking-widest opacity-60">Correo
+                                    Electrónico</label>
+                                <input id="contact-email" required
+                                    class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-primary transition-colors"
+                                    placeholder="john@example.com" type="email" />
+                            </div>
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-xs font-bold uppercase tracking-widest opacity-60">Interés del
+                                Proyecto</label>
+                            <select id="contact-interest"
+                                class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-primary transition-colors appearance-none">
+                                <option class="bg-background-dark">Fotografía</option>
+                                <option class="bg-background-dark">Diseño</option>
+                                <option class="bg-background-dark">Video</option>
+                                <option class="bg-background-dark">Web</option>
+                                <option class="bg-background-dark">IA</option>
+                                <option class="bg-background-dark">Otro</option>
+                            </select>
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-xs font-bold uppercase tracking-widest opacity-60">Mensaje</label>
+                            <textarea id="contact-message" required
+                                class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-primary transition-colors"
+                                placeholder="¿Cómo puedo ayudarte?" rows="4"></textarea>
+                        </div>
+                        <button
+                            class="w-full bg-primary text-white font-bold py-4 rounded-xl hover:opacity-90 transition-all flex items-center justify-center gap-2 group"
+                            type="submit">Enviar Mensaje <span
+                                class="material-symbols-outlined group-hover:translate-x-1 transition-transform">send</span></button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Footer -->
+    <footer class="py-10 border-t border-slate-200 dark:border-slate-800 px-6 md:px-20">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex items-center gap-2">
+                <a href="#"
+                    class="text-lg font-black uppercase tracking-tighter hover:text-primary transition-colors">ANDRÉS
+                    PACÍFICO</a>
+            </div>
+            <p class="text-sm opacity-50">© 2024 Portafolio de Diseño. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox" class="fixed inset-0 z-[100] bg-black/95 hidden flex-col items-center justify-center p-4">
+
+        <button id="lightbox-close"
+            class="absolute top-6 right-6 md:top-10 md:right-10 text-white/50 hover:text-white transition-colors p-2 z-50">
+            <span class="material-symbols-outlined text-4xl">close</span>
+        </button>
+
+        <div id="lightbox-category"
+            class="absolute top-8 left-6 md:top-12 md:left-10 text-primary/80 font-bold uppercase tracking-[0.2em] text-sm z-50 bg-black/40 px-4 py-2 rounded-full backdrop-blur-md">
+        </div>
+
+        <!-- Navigation Buttons -->
+        <button id="lightbox-prev"
+            class="absolute left-4 md:left-10 text-white/50 hover:text-white transition-colors p-4 z-50">
+            <span class="material-symbols-outlined text-5xl">chevron_left</span>
+        </button>
+
+        <img id="lightbox-img" src="" alt="Gallery Preview"
+            class="max-w-full max-h-[70vh] object-contain rounded-xl shadow-2xl z-40 mb-20 md:mb-24">
+
+        <button id="lightbox-next"
+            class="absolute right-4 md:right-10 text-white/50 hover:text-white transition-colors p-4 z-50">
+            <span class="material-symbols-outlined text-5xl">chevron_right</span>
+        </button>
+
+        <!-- Caption Area -->
+        <div
+            class="absolute bottom-6 md:bottom-10 left-0 w-full text-center px-4 bg-gradient-to-t from-black/80 to-transparent pt-8 pb-4">
+            <h5 id="lightbox-title" class="text-white font-bold text-xl mb-1"></h5>
+            <p id="lightbox-caption" class="text-white/70 text-sm md:text-base font-medium max-w-2xl mx-auto"></p>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            // --- Mobile Menu Logic ---
+            const menuBtn = document.getElementById('menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            menuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+                mobileMenu.classList.toggle('flex');
+            });
+
+            // Close mobile menu when clicking a link
+            mobileMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    if (window.innerWidth < 768) {
+                        mobileMenu.classList.add('hidden');
+                        mobileMenu.classList.remove('flex');
+                    }
+                });
+            });
+
+            // --- Gallery Lightbox Logic ---
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightbox-img');
+            const lightboxCaption = document.getElementById('lightbox-caption');
+            const lightboxTitle = document.getElementById('lightbox-title');
+            const lightboxCategory = document.getElementById('lightbox-category');
+
+            const btnPrev = document.getElementById('lightbox-prev');
+            const btnNext = document.getElementById('lightbox-next');
+            const documentBody = document.body;
+
+            // Flatten gallery logic to mix normal projects with grouped ones
+            let flatGalleryItems = [];
+            let currentLightboxIndex = 0;
+
+            const regenerateFlatGallery = () => {
+                flatGalleryItems = [];
+                // Only get visible project items (accounting for filter)
+                const visibleNodes = Array.from(document.querySelectorAll('.project-item')).filter(n => n.style.display !== 'none');
+
+                visibleNodes.forEach(node => {
+                    const hiddenData = node.querySelectorAll('.gallery-data div');
+                    if (hiddenData.length > 0) {
+                        // Explode grouped item into multiple slides
+                        hiddenData.forEach(d => {
+                            const categoryRaw = d.getAttribute('data-category') || 'Portfolio';
+                            const category = categoryRaw.charAt(0).toUpperCase() + categoryRaw.slice(1);
+                            flatGalleryItems.push({
+                                src: d.getAttribute('data-src'),
+                                title: d.getAttribute('data-title'),
+                                caption: d.getAttribute('data-caption'),
+                                category: category,
+                                parentNode: node // track source node
+                            });
+                        });
+                    } else {
+                        // Standard single item
+                        const img = node.querySelector('img[data-alt]');
+                        const titleNode = node.querySelector('h4');
+                        if (img) {
+                            const categoryRaw = node.getAttribute('data-category') || 'Portfolio';
+                            const category = categoryRaw.charAt(0).toUpperCase() + categoryRaw.slice(1);
+                            flatGalleryItems.push({
+                                src: img.src,
+                                title: titleNode ? titleNode.textContent : '',
+                                caption: img.getAttribute('data-alt') || img.alt || '',
+                                category: category,
+                                parentNode: node
+                            });
+                        }
+                    }
+                });
+            };
+
+            const updateLightboxContent = (index) => {
+                if (flatGalleryItems.length === 0) return;
+                const item = flatGalleryItems[index];
+
+                // Fade out slightly
+                lightboxImg.style.opacity = '0.5';
+                setTimeout(() => {
+                    lightboxImg.src = item.src;
+                    lightboxTitle.textContent = item.title;
+                    lightboxCaption.textContent = item.caption;
+                    if (lightboxCategory) lightboxCategory.textContent = item.category;
+                    lightboxImg.style.opacity = '1';
+                }, 100);
+
+                if (flatGalleryItems.length <= 1) {
+                    btnPrev.style.display = 'none';
+                    btnNext.style.display = 'none';
+                } else {
+                    btnPrev.style.display = 'block';
+                    btnNext.style.display = 'block';
+                }
+            };
+
+            const openLightbox = (index) => {
+                if (flatGalleryItems.length === 0) return;
+                currentLightboxIndex = index;
+                updateLightboxContent(currentLightboxIndex);
+
+                lightbox.classList.remove('hidden');
+                lightbox.classList.add('flex');
+                documentBody.style.overflow = 'hidden';
+            };
+
+            // Bind click to each image wrapper
+            document.querySelectorAll('.project-item').forEach(node => {
+                // Listen on the entire card or the cover
+                const cover = node.querySelector('.gallery-cover') || node;
+                cover.addEventListener('click', () => {
+                    regenerateFlatGallery(); // Re-eval array based on active filters
+                    const index = flatGalleryItems.findIndex(i => i.parentNode === node);
+                    if (index !== -1) openLightbox(index);
+                });
+            });
+
+            // Navigation functions
+            const nextImage = () => {
+                if (flatGalleryItems.length === 0) return;
+                currentLightboxIndex = (currentLightboxIndex + 1) % flatGalleryItems.length;
+                updateLightboxContent(currentLightboxIndex);
+            };
+
+            const prevImage = () => {
+                if (flatGalleryItems.length === 0) return;
+                currentLightboxIndex = (currentLightboxIndex - 1 + flatGalleryItems.length) % flatGalleryItems.length;
+                updateLightboxContent(currentLightboxIndex);
+            };
+
+            btnNext.addEventListener('click', (e) => { e.stopPropagation(); nextImage(); });
+            btnPrev.addEventListener('click', (e) => { e.stopPropagation(); prevImage(); });
+
+            // Close lightbox functions
+            const closeLightbox = () => {
+                lightbox.classList.add('hidden');
+                lightbox.classList.remove('flex');
+                documentBody.style.overflow = '';
+            };
+
+            document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
+
+            // Close on background click
+            lightbox.addEventListener('click', (e) => {
+                if (e.target === lightbox || e.target.classList.contains('p-4')) {
+                    closeLightbox();
+                }
+            });
+
+            // Keyboard Navigation
+            document.addEventListener('keydown', (e) => {
+                if (lightbox.classList.contains('hidden')) return;
+
+                if (e.key === 'Escape') closeLightbox();
+                if (e.key === 'ArrowRight') nextImage();
+                if (e.key === 'ArrowLeft') prevImage();
+            });
+
+            // --- Gallery Filtering Logic ---
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const galleryNodes = document.querySelectorAll('.project-item');
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    // Update active button styling
+                    filterBtns.forEach(b => {
+                        b.classList.remove('bg-primary', 'text-white', 'opacity-100');
+                        b.classList.add('bg-slate-100', 'dark:bg-slate-800', 'opacity-60');
+                    });
+                    btn.classList.add('bg-primary', 'text-white', 'opacity-100');
+                    btn.classList.remove('bg-slate-100', 'dark:bg-slate-800', 'opacity-60');
+
+                    const filterValue = btn.getAttribute('data-filter');
+
+                    galleryNodes.forEach(item => {
+                        if (filterValue === 'all' || item.getAttribute('data-category') === filterValue) {
+                            item.style.display = 'block';
+                            item.animate([
+                                { opacity: 0, transform: 'scale(0.95)' },
+                                { opacity: 1, transform: 'scale(1)' }
+                            ], { duration: 300, easing: 'ease-out' });
+                        } else {
+                            item.style.display = 'none';
+                        }
+                    });
+                });
+            });
+
+            // --- Contact Form to WhatsApp Logic ---
+            const contactForm = document.getElementById('contact-form');
+            if (contactForm) {
+                contactForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const name = document.getElementById('contact-name').value;
+                    const interest = document.getElementById('contact-interest').value;
+                    const message = document.getElementById('contact-message').value;
+
+                    const text = `Hola Andrés, soy ${name}. Me interesa el área de ${interest}.\n\nMensaje: ${message}`;
+                    const whatsappUrl = `https://wa.me/573004336543?text=${encodeURIComponent(text)}`;
+                    window.open(whatsappUrl, '_blank');
+                });
+            }
+
+            // --- Dark Mode Toggle Logic ---
+            const themeToggleBtn = document.getElementById('theme-toggle');
+            const themeIcon = document.getElementById('theme-icon');
+
+            // Check for saved theme preference or local setting
+            if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.documentElement.classList.add('dark');
+                themeIcon.textContent = 'light_mode';
+            } else {
+                document.documentElement.classList.remove('dark');
+                themeIcon.textContent = 'dark_mode';
+            }
+
+            themeToggleBtn.addEventListener('click', () => {
+                document.documentElement.classList.toggle('dark');
+                if (document.documentElement.classList.contains('dark')) {
+                    localStorage.theme = 'dark';
+                    themeIcon.textContent = 'light_mode';
+                } else {
+                    localStorage.theme = 'light';
+                    themeIcon.textContent = 'dark_mode';
+                }
+            });
+
+            // --- Animations ---
+            // Simple Intersection Observer for scroll animations
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animate-fade-in-up');
+                        entry.target.style.opacity = 1;
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.fade-in, .slide-up, section').forEach((el) => {
+                el.style.opacity = 0.01; // Initial state
+                el.style.transition = 'opacity 0.6s ease-out, transform 0.6s ease-out';
+                observer.observe(el);
+            });
+
+            // Add CSS class for animation dynamically
+            const style = document.createElement('style');
+            style.textContent = `
+                .animate-fade-in-up {
+                    animation: fadeInUp 0.8s ease-out forwards;
+                }
+                @keyframes fadeInUp {
+                    from {
+                        opacity: 0;
+                        transform: translateY(20px);
+                    }
+                    to {
+                        opacity: 1;
+                        transform: translateY(0);
+                    }
+                }
+                .hover-scale { transition: transform 0.3s ease; }
+                .hover-scale:hover { transform: scale(1.02); }
+            `;
+            document.head.appendChild(style);
+        });
+    </script>
+
+</body>
+
+</html>
